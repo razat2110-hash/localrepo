@@ -3,25 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Todo Application</title>
+  <title>Todo App</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="container">
-    <h1>My Todo List</h1>
-    <p class="subtitle">Write your work. Finish your work.</p>
-
-    <div class="input-box">
-      <input type="text" id="todoInput" placeholder="Enter your task">
-      <button id="addTodoButton">Add</button>
-    </div>
-
-    <ul id="todoItemsContainer"></ul>
-
-    <p id="emptyMessage">No task yet. Add your first task.</p>
+  <div class="top-bar">
+    <span>Write it down ★</span>
+    <span>Finish it ★</span>
+    <span>Tick it off ★</span>
   </div>
 
-  <script src="script.js"></script>
+  <main class="container">
+
+    <div class="header-row">
+      <p class="logo">☰ Todo App</p>
+      <p id="todayDate"></p>
+    </div>
+
+    <div class="layout">
+
+      <!-- LEFT SIDE -->
+      <section>
+        <h1>
+          Today's tasks,<br>
+          <span class="highlight">one by one,</span><br>
+          done.
+        </h1>
+
+        <div class="progress-row">
+          <div class="circle">
+            <span id="percentText">0%</span>
+            <small>DONE</small>
+          </div>
+
+          <div>
+            <p id="leftCount" class="big-number">0</p>
+            <p class="left-text">tasks left</p>
+            <p id="finishedText">your list is empty</p>
+          </div>
+        </div>
+
+        <p id="allDoneMessage" class="all-done hidden">
+          🏆 All done! Great day.
+        </p>
+
+        <form id="todoForm" class="form-box">
+          <label for="todoInput">NEW TASK</label>
+
+          <input
+            type="text"
+            id="todoInput"
+            placeholder="e.g. Finish the report..."
+            maxlength="200"
+          >
+
+          <p class="small-label">HOW URGENT IS IT?</p>
+          <div id="priorityButtons" class="button-row"></div>
+
+          <p class="small-label">WHAT KIND OF TASK?</p>
+          <div id="categoryButtons" class="button-row"></div>
+
+          <button type="submit" class="add-button">
+            + Add to list
+          </button>
+        </form>
+
+        <p id="message" class="message hidden"></p>
+      </section>
+
+      <!-- RIGHT SIDE -->
+      <section>
+        <div class="button-row">
+          <button class="filter-button active" data-filter="all">
+            All <span id="allCount">0</span>
+          </button>
+
+          <button class="filter-button" data-filter="left">
+            Left <span id="leftFilterCount">0</span>
+          </button>
+
+          <button class="filter-button" data-filter="done">
+            Done <span id="doneCount">0</span>
+          </button>
+        </div>
+
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="🔍 Search tasks..."
+        >
+
+        <div id="todoItemsContainer"></div>
+
+        <p id="emptyMessage" class="empty-box">
+          Your list is empty.<br>
+          Add your first task and get started.
+        </p>
+
+        <button id="clearButton" class="clear-button hidden">
+          🗑 Clear finished tasks
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="Todo.js"></script>
 </body>
 </html>
